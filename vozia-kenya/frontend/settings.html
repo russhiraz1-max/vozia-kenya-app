@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Settings - Vozia Kenya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="settings-container">
+        <div class="settings-header">
+            <h2>Settings</h2>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Account Settings</h3>
+            <div class="settings-item">
+                <span>Change Password</span>
+                <button id="change-password-btn" class="settings-btn">Update</button>
+            </div>
+            <div class="settings-item">
+                <span>Email Notifications</span>
+                <label class="switch">
+                    <input type="checkbox" id="email-notifications">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="settings-item">
+                <span>Push Notifications</span>
+                <label class="switch">
+                    <input type="checkbox" id="push-notifications">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Privacy Settings</h3>
+            <div class="settings-item">
+                <span>Private Account</span>
+                <label class="switch">
+                    <input type="checkbox" id="private-account">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="settings-item">
+                <span>Hide Like Counts</span>
+                <label class="switch">
+                    <input type="checkbox" id="hide-likes">
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="settings-item">
+                <span>Activity Status</span>
+                <label class="switch">
+                    <input type="checkbox" id="activity-status">
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Blocked Users</h3>
+            <div id="blocked-list" class="blocked-list">
+                <!-- Blocked users loaded dynamically -->
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Muted Users</h3>
+            <div id="muted-list" class="muted-list">
+                <!-- Muted users loaded dynamically -->
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Restricted Users</h3>
+            <div id="restricted-list" class="restricted-list">
+                <!-- Restricted users loaded dynamically -->
+            </div>
+        </div>
+        
+        <div class="settings-section">
+            <h3>Data & Support</h3>
+            <div class="settings-item">
+                <span>Download Your Data</span>
+                <button id="download-data-btn" class="settings-btn">Request</button>
+            </div>
+            <div class="settings-item">
+                <span>Contact Support</span>
+                <button id="contact-support-btn" class="settings-btn">Message</button>
+            </div>
+        </div>
+        
+        <div class="settings-section danger-section">
+            <h3>Account</h3>
+            <div class="settings-item">
+                <span>Log Out</span>
+                <button id="logout-btn" class="danger-btn">Log Out</button>
+            </div>
+            <div class="settings-item">
+                <span>Delete Account</span>
+                <button id="delete-account-btn" class="danger-btn">Delete</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Change Password Modal -->
+    <div id="password-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Change Password</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Current Password</label>
+                    <input type="password" id="current-password" placeholder="Enter current password">
+                </div>
+                <div class="form-group">
+                    <label>New Password</label>
+                    <input type="password" id="new-password" placeholder="Enter new password">
+                </div>
+                <div class="form-group">
+                    <label>Confirm New Password</label>
+                    <input type="password" id="confirm-password" placeholder="Confirm new password">
+                </div>
+                <button id="change-password-submit" class="btn-primary">Update Password</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Contact Support Modal -->
+    <div id="support-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Contact Support</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="support-fullname" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="support-email" placeholder="Your email address" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="support-phone" placeholder="Your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label>Subject</label>
+                    <input type="text" id="support-subject" placeholder="What is this about?">
+                </div>
+                <div class="form-group">
+                    <label>Message *</label>
+                    <textarea id="support-message" placeholder="Describe your issue..." rows="5" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Attachments (Optional)</label>
+                    <input type="file" id="support-attachment" accept="image/*,.pdf">
+                </div>
+                <button id="submit-support-btn" class="btn-primary">Send Message</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

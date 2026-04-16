@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Direct Messages - Vozia Kenya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="dms-container">
+        <!-- Conversations Sidebar -->
+        <div class="conversations-sidebar" id="conversations-sidebar">
+            <div class="conversations-header">
+                <h3>Messages</h3>
+                <button id="new-chat-btn" class="new-chat-btn">+ New</button>
+            </div>
+            <div id="conversations-list" class="conversations-list">
+                <!-- Conversations loaded dynamically -->
+            </div>
+        </div>
+        
+        <!-- Chat Area -->
+        <div class="chat-area" id="chat-area">
+            <div class="chat-placeholder" id="chat-placeholder">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="none">
+                    <path d="M20 2H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h4l4 4 4-4h4c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2z" fill="#ddd"/>
+                </svg>
+                <p>Select a conversation to start messaging</p>
+            </div>
+            
+            <div id="chat-active" style="display:none;">
+                <div class="chat-header" id="chat-header">
+                    <img id="chat-user-avatar" class="chat-user-avatar" src="" alt="">
+                    <div class="chat-user-info">
+                        <span id="chat-username" class="chat-username"></span>
+                        <span id="chat-fullname" class="chat-fullname"></span>
+                    </div>
+                    <button id="chat-info-btn" class="chat-info-btn">ℹ️</button>
+                </div>
+                
+                <div id="chat-messages" class="chat-messages">
+                    <!-- Messages loaded dynamically -->
+                </div>
+                
+                <div class="chat-input-area">
+                    <div class="chat-input-actions">
+                        <button id="chat-attach-image" class="chat-action-btn">📷</button>
+                        <button id="chat-attach-voice" class="chat-action-btn">🎤</button>
+                    </div>
+                    <input type="text" id="chat-message-input" placeholder="Type a message...">
+                    <button id="chat-send-btn" class="chat-send-btn">Send</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- New Chat Modal -->
+    <div id="new-chat-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>New Message</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="text" id="new-chat-search" placeholder="Search username...">
+                <div id="search-users-list" class="search-users-list"></div>
+                <div class="new-chat-actions">
+                    <button id="create-group-btn" class="group-btn">Create Group Chat</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Group Chat Modal -->
+    <div id="group-chat-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Group Chat</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Group Name</label>
+                    <input type="text" id="group-name" placeholder="Group name">
+                </div>
+                <div class="form-group">
+                    <label>Add Members</label>
+                    <input type="text" id="group-members-search" placeholder="Search users...">
+                    <div id="group-members-list" class="group-members-list"></div>
+                    <div id="selected-members" class="selected-members"></div>
+                </div>
+                <button id="create-group-submit" class="btn-primary">Create Group</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Chat Info Modal -->
+    <div id="chat-info-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Conversation Info</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div id="chat-info-participants">
+                    <h4>Participants</h4>
+                    <div id="participants-list"></div>
+                </div>
+                <button id="leave-conversation-btn" class="danger-btn">Leave Conversation</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Image Preview Modal for sending images -->
+    <div id="image-preview-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Send Image</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="file" id="send-image-input" accept="image/*">
+                <div id="send-image-preview"></div>
+                <textarea id="image-caption" placeholder="Add a caption..."></textarea>
+                <button id="send-image-btn" class="btn-primary">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Voice Recording Modal -->
+    <div id="voice-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Voice Message</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <button id="start-recording-btn" class="record-btn">🎤 Start Recording</button>
+                <button id="stop-recording-btn" class="record-btn" style="display:none;">⏹️ Stop</button>
+                <audio id="voice-preview" controls style="display:none;"></audio>
+                <button id="send-voice-btn" class="btn-primary" style="display:none;">Send Voice Message</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

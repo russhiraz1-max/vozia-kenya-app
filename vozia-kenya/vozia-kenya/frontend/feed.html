@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Feed - Vozia Kenya</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <div class="feed-container">
+        <!-- Stories Bar -->
+        <div class="stories-bar" id="stories-bar">
+            <div class="story-ring" id="your-story-ring">
+                <div class="story-avatar">
+                    <img id="current-user-avatar" src="" alt="Your story">
+                    <button class="add-story-btn" id="add-story-btn">+</button>
+                </div>
+                <span class="story-username">Your story</span>
+            </div>
+        </div>
+        
+        <!-- Feed Posts -->
+        <div id="posts-feed" class="posts-feed"></div>
+    </div>
+    
+    <!-- Story Viewer Modal -->
+    <div id="story-viewer" class="story-viewer" style="display:none;">
+        <div class="story-viewer-content">
+            <button class="story-viewer-close">&times;</button>
+            <div class="story-progress-bars" id="story-progress-bars"></div>
+            <img id="story-image" src="" alt="Story">
+            <div id="story-stickers-layer" class="story-stickers-layer"></div>
+            <div class="story-caption" id="story-caption"></div>
+            <div class="story-reply-box">
+                <input type="text" id="story-reply-input" placeholder="Reply to story...">
+                <button id="story-reply-btn">Send</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Post Viewer Modal (for clicking on posts) -->
+    <div id="post-viewer" class="post-viewer" style="display:none;">
+        <div class="post-viewer-content">
+            <div class="post-viewer-image">
+                <div class="swiper post-swiper">
+                    <div class="swiper-wrapper" id="viewer-swiper-wrapper"></div>
+                    <div class="swiper-button-next"></div>
+                    <div class="swiper-button-prev"></div>
+                </div>
+            </div>
+            <div class="post-viewer-info">
+                <div class="viewer-post-header">
+                    <img id="viewer-user-avatar" class="viewer-avatar" src="" alt="">
+                    <div class="viewer-user-info">
+                        <span id="viewer-username" class="viewer-username"></span>
+                        <span id="viewer-fullname" class="viewer-fullname"></span>
+                    </div>
+                    <button id="viewer-follow-btn" class="viewer-follow-btn">Follow</button>
+                </div>
+                <div class="viewer-post-caption">
+                    <strong id="viewer-caption-username"></strong> <span id="viewer-caption"></span>
+                </div>
+                <div class="viewer-post-actions">
+                    <button id="viewer-like-btn">❤️ <span id="viewer-likes-count">0</span></button>
+                    <button id="viewer-comment-btn">💬 <span id="viewer-comments-count">0</span></button>
+                    <button id="viewer-save-btn">🔖</button>
+                    <button id="viewer-share-btn">📤</button>
+                </div>
+                <div class="viewer-comments-section">
+                    <div id="viewer-comments-list" class="viewer-comments-list"></div>
+                    <div class="viewer-add-comment">
+                        <input type="text" id="viewer-comment-input" placeholder="Add a comment...">
+                        <button id="viewer-comment-submit">Post</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</body>
+</html>

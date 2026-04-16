@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Vozia Kenya - Connect, Share, Earn</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Swiper for carousel -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Auth Screen -->
+        <div id="auth-screen" class="auth-container">
+            <div class="auth-card">
+                <div class="auth-logo">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z" fill="#667eea"/>
+                    </svg>
+                </div>
+                <h1>Vozia Kenya</h1>
+                <p class="auth-subtitle">Connect with friends and earn points</p>
+                
+                <form id="login-form">
+                    <div class="input-group">
+                        <input type="email" id="login-email" placeholder="Email or Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="login-password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Log In</button>
+                </form>
+                
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                
+                <p class="auth-footer">
+                    Don't have an account? <a href="#" id="show-signup">Sign up</a>
+                </p>
+            </div>
+            
+            <div id="signup-card" class="auth-card" style="display:none;">
+                <div class="auth-logo">
+                    <svg width="48" height="48" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z" fill="#667eea"/>
+                    </svg>
+                </div>
+                <h1>Join Vozia Kenya</h1>
+                <form id="signup-form">
+                    <div class="input-group">
+                        <input type="text" id="signup-username" placeholder="Username" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="email" id="signup-email" placeholder="Email" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="password" id="signup-password" placeholder="Password" required>
+                    </div>
+                    <div class="input-group">
+                        <input type="text" id="signup-fullname" placeholder="Full Name">
+                    </div>
+                    <div class="input-group">
+                        <input type="tel" id="signup-phone" placeholder="Phone Number">
+                    </div>
+                    <button type="submit" class="btn-primary">Sign Up</button>
+                </form>
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+                <p class="auth-footer">
+                    Already have an account? <a href="#" id="show-login">Log in</a>
+                </p>
+            </div>
+        </div>
+        
+        <!-- Main App Screen (hidden until login) -->
+        <div id="main-app" style="display:none;">
+            <!-- Bottom Navigation Bar -->
+            <nav class="bottom-nav">
+                <div class="nav-container">
+                    <button class="nav-btn" data-page="feed">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M3 13h8V3H3v10zm0 8h8v-6H3v6zm10 0h8V11h-8v10zm0-18v6h8V3h-8z" fill="currentColor"/>
+                        </svg>
+                        <span>Feed</span>
+                    </button>
+                    <button class="nav-btn" data-page="explore">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 4c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 13c-2.33 0-4.31-1.46-5.11-3.5h10.22c-.8 2.04-2.78 3.5-5.11 3.5z" fill="currentColor"/>
+                        </svg>
+                        <span>Explore</span>
+                    </button>
+                    <button class="nav-btn nav-btn-create" data-page="create">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z" fill="currentColor"/>
+                        </svg>
+                    </button>
+                    <button class="nav-btn" data-page="notifications">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5s-1.5.67-1.5 1.5v.68C7.63 5.36 6 7.93 6 11v5l-2 2v1h16v-1l-2-2z" fill="currentColor"/>
+                        </svg>
+                        <span>Alerts</span>
+                    </button>
+                    <button class="nav-btn" data-page="profile">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                            <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" fill="currentColor"/>
+                        </svg>
+                        <span>Profile</span>
+                    </button>
+                </div>
+            </nav>
+            
+            <!-- Page Content -->
+            <div id="page-content" class="page-content">
+                <div class="loading-spinner">Loading...</div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Post Modal -->
+    <div id="create-post-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create New Post</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <textarea id="post-caption" placeholder="Write a caption..."></textarea>
+                <div class="carousel-toggle">
+                    <label>
+                        <input type="checkbox" id="post-is-carousel"> Multiple images (Carousel)
+                    </label>
+                </div>
+                <input type="file" id="post-image" accept="image/*" multiple>
+                <div id="image-preview" class="image-preview"></div>
+                <button id="submit-post-btn" class="btn-primary">Share</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Story Modal -->
+    <div id="create-story-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add to Story</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <input type="file" id="story-image" accept="image/*">
+                <div id="story-preview"></div>
+                <textarea id="story-caption" placeholder="Add caption..."></textarea>
+                <div class="story-stickers-panel">
+                    <button id="add-sticker-btn" class="story-tool">😊 Add Sticker</button>
+                    <button id="add-poll-btn" class="story-tool">📊 Add Poll</button>
+                    <button id="add-question-btn" class="story-tool">❓ Add Question</button>
+                    <button id="add-link-btn" class="story-tool">🔗 Add Link</button>
+                </div>
+                <div id="story-stickers-container" class="story-stickers-layer"></div>
+                <label>
+                    <input type="checkbox" id="story-close-friends"> Close friends only
+                </label>
+                <button id="submit-story-btn" class="btn-primary">Share Story</button>
+            </div>
+        </div>
+    </div>
+    
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

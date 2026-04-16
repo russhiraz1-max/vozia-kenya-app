@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+    <title>Profile - Vozia Kenya</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="profile-container">
+        <!-- Profile Header -->
+        <div class="profile-header" id="profile-header">
+            <div class="profile-avatar-section">
+                <img id="profile-avatar" class="profile-avatar" src="" alt="Profile photo">
+                <button id="change-avatar-btn" class="change-avatar-btn">📷</button>
+            </div>
+            <div class="profile-info">
+                <div class="profile-username-section">
+                    <h2 id="profile-username">username</h2>
+                    <button id="follow-btn" class="follow-btn" style="display:none;">Follow</button>
+                    <button id="message-btn" class="message-btn" style="display:none;">💬</button>
+                </div>
+                <div class="profile-stats">
+                    <div class="stat">
+                        <span id="posts-count" class="stat-number">0</span>
+                        <span class="stat-label">posts</span>
+                    </div>
+                    <div class="stat">
+                        <span id="followers-count" class="stat-number">0</span>
+                        <span class="stat-label">followers</span>
+                    </div>
+                    <div class="stat">
+                        <span id="following-count" class="stat-number">0</span>
+                        <span class="stat-label">following</span>
+                    </div>
+                </div>
+                <div class="profile-bio">
+                    <div class="profile-fullname" id="profile-fullname"></div>
+                    <div class="profile-bio-text" id="profile-bio"></div>
+                    <a id="profile-website" class="profile-website" href="#" target="_blank"></a>
+                </div>
+                <div class="profile-badges">
+                    <span id="verified-badge" class="verified-badge" style="display:none;">✓ Verified</span>
+                    <span id="professional-badge" class="professional-badge" style="display:none;">💼 Professional</span>
+                </div>
+                <div id="category-selector" class="category-selector" style="display:none;">
+                    <select id="professional-category">
+                        <option value="">Select category</option>
+                        <option value="creator">Creator</option>
+                        <option value="business">Business</option>
+                        <option value="artist">Artist</option>
+                        <option value="influencer">Influencer</option>
+                        <option value="brand">Brand</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Edit Profile Button (only for own profile) -->
+        <div id="edit-profile-section" style="display:none;">
+            <button id="edit-profile-btn" class="edit-profile-btn">Edit Profile</button>
+            <button id="professional-dashboard-btn" class="dashboard-btn">📊 Professional Dashboard</button>
+        </div>
+        
+        <!-- Highlights Bar -->
+        <div class="highlights-bar" id="highlights-bar"></div>
+        
+        <!-- Tab Navigation -->
+        <div class="profile-tabs">
+            <button class="tab-btn active" data-tab="posts">📸 POSTS</button>
+            <button class="tab-btn" data-tab="guides">📚 GUIDES</button>
+            <button class="tab-btn" data-tab="notes">📝 NOTES</button>
+        </div>
+        
+        <!-- Posts Grid -->
+        <div id="posts-grid" class="profile-grid"></div>
+        
+        <!-- Guides Section -->
+        <div id="guides-section" class="guides-section" style="display:none;">
+            <h3>Guides</h3>
+            <div id="guides-list" class="guides-list"></div>
+            <button id="create-guide-btn" class="btn-primary" style="margin-top:16px;">Create New Guide</button>
+        </div>
+        
+        <!-- Notes Section -->
+        <div id="notes-section" class="notes-section" style="display:none;">
+            <div class="add-note">
+                <input type="text" id="note-input" placeholder="Share a note... (max 60 chars)" maxlength="60">
+                <button id="add-note-btn">Post</button>
+            </div>
+            <div id="notes-list" class="notes-list"></div>
+        </div>
+    </div>
+    
+    <!-- Edit Profile Modal -->
+    <div id="edit-profile-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Edit Profile</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" id="edit-fullname" placeholder="Full Name">
+                </div>
+                <div class="form-group">
+                    <label>Bio</label>
+                    <textarea id="edit-bio" placeholder="Bio" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Website</label>
+                    <input type="url" id="edit-website" placeholder="Website">
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="edit-private"> Private Account
+                    </label>
+                </div>
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="edit-professional"> Professional Account
+                    </label>
+                </div>
+                <button id="save-profile-btn" class="btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Professional Dashboard Modal -->
+    <div id="dashboard-modal" class="modal" style="display:none;">
+        <div class="modal-content dashboard-modal">
+            <div class="modal-header">
+                <h3>Professional Dashboard</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="monetization-status" id="monetization-status">
+                    <h4>Monetization Status</h4>
+                    <div id="monetization-info"></div>
+                </div>
+                <div class="earnings-summary">
+                    <h4>Earnings Summary</h4>
+                    <div id="earnings-stats" class="earnings-stats"></div>
+                    <button id="request-withdrawal-btn" class="withdraw-btn">Request Withdrawal</button>
+                </div>
+                <div class="verification-section">
+                    <h4>Verification Badge</h4>
+                    <div id="verification-status"></div>
+                    <button id="request-verification-btn" class="verify-btn">Apply for Verification</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Withdrawal Modal -->
+    <div id="withdrawal-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Request Withdrawal</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Amount (KES)</label>
+                    <input type="number" id="withdraw-amount" placeholder="Minimum 500 KES">
+                </div>
+                <div class="form-group">
+                    <label>Payment Method</label>
+                    <select id="withdraw-method">
+                        <option value="mpesa">M-Pesa</option>
+                        <option value="bank">Bank Transfer</option>
+                        <option value="paypal">PayPal</option>
+                    </select>
+                </div>
+                <div id="mpesa-details" class="form-group">
+                    <label>M-Pesa Phone Number</label>
+                    <input type="tel" id="withdraw-phone" placeholder="0712345678">
+                </div>
+                <div id="bank-details" class="form-group" style="display:none;">
+                    <label>Bank Account Details</label>
+                    <textarea id="withdraw-bank" placeholder="Bank Name, Account Name, Account Number"></textarea>
+                </div>
+                <div id="paypal-details" class="form-group" style="display:none;">
+                    <label>PayPal Email</label>
+                    <input type="email" id="withdraw-paypal" placeholder="your@email.com">
+                </div>
+                <button id="submit-withdrawal-btn" class="btn-primary">Submit Request</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Verification Request Modal -->
+    <div id="verification-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Apply for Verification</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Full Name *</label>
+                    <input type="text" id="verify-fullname" placeholder="Your full legal name" required>
+                </div>
+                <div class="form-group">
+                    <label>Email *</label>
+                    <input type="email" id="verify-email" placeholder="Your email address" required>
+                </div>
+                <div class="form-group">
+                    <label>Phone Number *</label>
+                    <input type="tel" id="verify-phone" placeholder="Your phone number" required>
+                </div>
+                <div class="form-group">
+                    <label>Reason for Verification *</label>
+                    <textarea id="verify-reason" placeholder="Why should you get verified?" rows="4" required></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Supporting Documents (Optional)</label>
+                    <input type="file" id="verify-docs" accept="image/*,.pdf">
+                </div>
+                <div class="form-group">
+                    <label>Additional Notes</label>
+                    <textarea id="verify-notes" placeholder="Any additional information..." rows="3"></textarea>
+                </div>
+                <button id="submit-verification-btn" class="btn-primary">Submit Application</button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Create Guide Modal -->
+    <div id="create-guide-modal" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create Guide</h3>
+                <button class="modal-close">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>Title</label>
+                    <input type="text" id="guide-title" placeholder="Guide title">
+                </div>
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="guide-description" placeholder="Guide description"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Cover Image</label>
+                    <input type="file" id="guide-cover" accept="image/*">
+                </div>
+                <button id="create-guide-submit" class="btn-primary">Create Guide</button>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
